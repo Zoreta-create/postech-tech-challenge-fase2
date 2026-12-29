@@ -459,10 +459,7 @@ function App() {
       {dialog === "ia" ? (
         <Assistant
           {...{ health, plan, chat, setChat }}
-          close={() => {
-            setChat([]);
-            open("");
-          }}
+          close={() => open("")}
         />
       ) : (
         dialog && (
