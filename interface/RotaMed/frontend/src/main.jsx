@@ -14,7 +14,6 @@ import {
   Search,
   LoaderCircle,
   Navigation,
-  Download,
   Check,
 } from "lucide-react";
 import "@fontsource-variable/inter/index.css";
@@ -198,19 +197,13 @@ function App() {
     [error, fail] = useState(""),
     [done, setDone] = useState(false),
     [chat, setChat] = useState([]),
-    [active, tab] = useState("Visão geral"),
-    [download, allowDownload] = useState(false);
+    [active, tab] = useState("Visão geral");
   const check = () =>
     api("/health")
       .then(status)
       .catch(() => status(false));
   useEffect(() => {
     check();
-    fetch("/RotaMed.zip", { method: "HEAD" })
-      .then((r) =>
-        allowDownload(r.ok && r.headers.get("content-type")?.includes("zip")),
-      )
-      .catch(() => {});
     const id = setInterval(check, 60000);
     return () => clearInterval(id);
   }, []);
@@ -441,13 +434,7 @@ function App() {
         />
         <footer>
           {plan.geracoes_executadas} gerações · {fmt(plan.tempo_execucao_ms, 0)}{" "}
-          ms{" "}
-          {download && (
-            <a href="/RotaMed.zip" download>
-              <Download size={16} />
-              Baixar projeto em ZIP
-            </a>
-          )}
+          ms
         </footer>
       </main>
       {done && (

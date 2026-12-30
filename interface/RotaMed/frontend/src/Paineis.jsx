@@ -264,6 +264,13 @@ export function Assistant({ plan, health, chat, setChat, close }) {
     isChat = mode === "Chat",
     driver = mode === "Instruções",
     enabled = health?.llm_configurado;
+  const inicio = useRef(chat.length);
+
+  const usadas = chat
+    .slice(inicio.current)
+    .filter((m) => m.mode === "Chat")
+    .map((m) => m.question);
+
   const answers = chat.filter((m) => m.mode === mode);
 
   useEffect(() => {
@@ -341,21 +348,7 @@ export function Assistant({ plan, health, chat, setChat, close }) {
                 }[mode]
               }
             </h3>
-            {isChat ? (
-              [
-                "Quais são as entregas críticas?",
-                "Qual veículo percorre a maior distância?",
-              ].map((q) => (
-                <button
-                  key={q}
-                  disabled={!enabled}
-                  className="example"
-                  onClick={() => type(q)}
-                >
-                  {q}
-                </button>
-              ))
-            ) : (
+            {isChat && (
               <p>
                 Use os dados do plano atual para gerar{" "}
                 {driver
@@ -380,6 +373,23 @@ export function Assistant({ plan, health, chat, setChat, close }) {
             )}
           </div>
         ))}
+        {isChat &&
+          !busy &&
+          [
+            "Quais são as entregas críticas?",
+            "Qual veículo percorre a maior distância?",
+          ]
+            .filter((q) => !usadas.includes(q))
+            .map((q) => (
+              <button
+                key={q}
+                disabled={!enabled}
+                className="example"
+                onClick={() => type(q)}
+              >
+                {q}
+              </button>
+            ))}
         {busy && <p>Gerando resposta…</p>}
         {error && <p role="alert">{error}</p>}
         <div ref={end} />
