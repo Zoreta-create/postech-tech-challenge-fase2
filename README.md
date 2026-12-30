@@ -21,8 +21,8 @@ interface web permanece para a etapa seguinte.
 - **Operadores genéticos (`operators.py`)**:
   - **Seleção**: Torneio (`tournament`), Roleta proporcional ao fitness
     (`roulette`) e Top-K (`top_k`).
-  - **Crossover**: *Order Crossover* (`ox`, aprimorado a partir do código-base
-    da FIAP) e *Partially Mapped Crossover* (`pmx`).
+  - **Crossover**: _Order Crossover_ (`ox`, aprimorado a partir do código-base
+    da FIAP) e _Partially Mapped Crossover_ (`pmx`).
   - **Mutação**: Inversão de segmento (`inversion`, atendendo ao aprimoramento
     previsto no código-base da FIAP), Troca aleatória (`swap`) e Troca
     adjacente (`adjacent_swap`).
@@ -110,27 +110,47 @@ requisição:
 
 ```json
 {
-  "deposito": {"id": "DEP-01", "nome": "Central", "lat": -23.5665, "lon": -46.7406},
+  "deposito": {
+    "id": "DEP-01",
+    "nome": "Central",
+    "lat": -23.5665,
+    "lon": -46.7406
+  },
   "veiculos": [
-    {"id": "VEIC-01", "nome": "Furgão 01", "capacidade_max_kg": 150, "autonomia_max_km": 80}
+    {
+      "id": "VEIC-01",
+      "nome": "Furgão 01",
+      "capacidade_max_kg": 150,
+      "autonomia_max_km": 80
+    }
   ],
   "entregas": [
     {
-      "id": "ENT-01", "destino": "Hospital das Clínicas",
-      "lat": -23.5576, "lon": -46.6694, "demanda_kg": 45,
-      "prioridade": "critica", "descricao_carga": "Medicamentos críticos"
+      "id": "ENT-01",
+      "destino": "Hospital das Clínicas",
+      "lat": -23.5576,
+      "lon": -46.6694,
+      "demanda_kg": 45,
+      "prioridade": "critica",
+      "descricao_carga": "Medicamentos críticos"
     },
     {
-      "id": "ENT-02", "destino": "UBS Butantã",
-      "lat": -23.5718, "lon": -46.7082, "demanda_kg": 30,
+      "id": "ENT-02",
+      "destino": "UBS Butantã",
+      "lat": -23.5718,
+      "lon": -46.7082,
+      "demanda_kg": 30,
       "prioridade": "regular"
     }
   ],
   "fator_distancia_viaria": 1.25,
   "parametros_ag": {
-    "tamanho_populacao": 100, "geracoes": 200,
-    "taxa_mutacao": 0.25, "taxa_crossover": 0.9,
-    "elitismo": 2, "seed": 42
+    "tamanho_populacao": 100,
+    "geracoes": 200,
+    "taxa_mutacao": 0.25,
+    "taxa_crossover": 0.9,
+    "elitismo": 2,
+    "seed": 42
   }
 }
 ```
@@ -185,16 +205,16 @@ só organiza e explica esses números.
 O `.env` não é versionado. Variáveis disponíveis (todas lidas do ambiente ou do
 `.env`):
 
-| Variável | Padrão | Uso |
-| --- | --- | --- |
-| `GEMINI_API_KEY` | — | Chave do Gemini (obrigatória para os endpoints de LLM). |
-| `GEMINI_MODEL` | `gemini-3.5-flash` | Modelo usado nas chamadas (os modelos 3.6+ testados em 08/12/2026 levaram de 37 a 79 s por resposta ou retornaram 503 por alta demanda). |
-| `LLM_TIMEOUT_S` | `60` | Tempo limite de cada chamada ao provedor. |
-| `LLM_MAX_CONTEXT_CHARS` | `60000` | Tamanho máximo do JSON de contexto enviado. |
-| `LLM_MAX_OUTPUT_TOKENS` | `8192` | Limite de tokens da resposta (no Gemini inclui os tokens de raciocínio). |
-| `LLM_THINKING_LEVEL` | `low` | Raciocínio interno do Gemini; níveis altos deixam a resposta mais lenta e podem esgotar o limite de tokens. |
-| `LLM_TEMPERATURE` | `0.2` | Temperatura (baixa para respostas consistentes). |
-| `CORS_ALLOW_ORIGINS` | Vite local | Origens liberadas para o frontend. |
+| Variável                | Padrão             | Uso                                                                                                                                      |
+| ----------------------- | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `GEMINI_API_KEY`        | —                  | Chave do Gemini (obrigatória para os endpoints de LLM).                                                                                  |
+| `GEMINI_MODEL`          | `gemini-3.5-flash` | Modelo usado nas chamadas (os modelos 3.6+ testados em 08/12/2026 levaram de 37 a 79 s por resposta ou retornaram 503 por alta demanda). |
+| `LLM_TIMEOUT_S`         | `60`               | Tempo limite de cada chamada ao provedor.                                                                                                |
+| `LLM_MAX_CONTEXT_CHARS` | `60000`            | Tamanho máximo do JSON de contexto enviado.                                                                                              |
+| `LLM_MAX_OUTPUT_TOKENS` | `8192`             | Limite de tokens da resposta (no Gemini inclui os tokens de raciocínio).                                                                 |
+| `LLM_THINKING_LEVEL`    | `low`              | Raciocínio interno do Gemini; níveis altos deixam a resposta mais lenta e podem esgotar o limite de tokens.                              |
+| `LLM_TEMPERATURE`       | `0.2`              | Temperatura (baixa para respostas consistentes).                                                                                         |
+| `CORS_ALLOW_ORIGINS`    | Vite local         | Origens liberadas para o frontend.                                                                                                       |
 
 Sem a chave, a API sobe normalmente; só os endpoints `/api/v1/llm/...`
 respondem HTTP 503 com a mensagem `GEMINI_API_KEY não configurada`.
@@ -204,12 +224,12 @@ respondem HTTP 503 com a mensagem `GEMINI_API_KEY não configurada`.
 Não há persistência: cada endpoint recebe no corpo o JSON devolvido por
 `POST /api/v1/routes/optimize` (campo `resultado` ou `resultados`).
 
-| Endpoint | Corpo | Gera |
-| --- | --- | --- |
-| `POST /api/v1/llm/driver-instructions` | `resultado`, `veiculo_id` opcional | Roteiro por motorista: ordem das paradas, o que entregar, prioridade, distâncias e retorno ao depósito. |
-| `POST /api/v1/llm/efficiency-report` | `periodo` (`diario` com 1 resultado, `semanal` com 2 a 7), `resultados`, `rotulos` opcionais | Relatório gerencial com indicadores, comparação com o baseline e recomendações. |
-| `POST /api/v1/llm/improvement-suggestions` | `resultados` (1 a 7), `rotulos` opcionais | Diagnóstico e sugestões priorizadas a partir de violações, ociosidade e ordem das críticas. |
-| `POST /api/v1/llm/ask` | `resultado`, `pergunta` (3 a 500 caracteres) | Resposta em linguagem natural fundamentada nos dados. |
+| Endpoint                                   | Corpo                                                                                        | Gera                                                                                                    |
+| ------------------------------------------ | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `POST /api/v1/llm/driver-instructions`     | `resultado`, `veiculo_id` opcional                                                           | Roteiro por motorista: ordem das paradas, o que entregar, prioridade, distâncias e retorno ao depósito. |
+| `POST /api/v1/llm/efficiency-report`       | `periodo` (`diario` com 1 resultado, `semanal` com 2 a 7), `resultados`, `rotulos` opcionais | Relatório gerencial com indicadores, comparação com o baseline e recomendações.                         |
+| `POST /api/v1/llm/improvement-suggestions` | `resultados` (1 a 7), `rotulos` opcionais                                                    | Diagnóstico e sugestões priorizadas a partir de violações, ociosidade e ordem das críticas.             |
+| `POST /api/v1/llm/ask`                     | `resultado`, `pergunta` (3 a 500 caracteres)                                                 | Resposta em linguagem natural fundamentada nos dados.                                                   |
 
 Todos aceitam `velocidade_media_kmh` (padrão 30), usada apenas para estimar
 tempos de deslocamento. A resposta tem sempre o mesmo formato:
@@ -243,20 +263,25 @@ tentativa, sem IDs desconhecidos nem números sem correspondência. As respostas
 completas e o resultado da otimização usado como entrada estão em
 [`docs/exemplos_llm/`](./docs/exemplos_llm/).
 
-| Endpoint | Tempo de resposta |
-| --- | --- |
-| `driver-instructions` (todos os veículos) | 4,2 s |
-| `efficiency-report` diário | 16,7 s |
-| `efficiency-report` semanal (3 dias) | 7,6 s |
-| `improvement-suggestions` (3 dias) | 7,3 s |
-| `ask` | 2,5 s |
+| Endpoint                                  | Tempo de resposta |
+| ----------------------------------------- | ----------------- |
+| `driver-instructions` (todos os veículos) | 4,2 s             |
+| `efficiency-report` diário                | 16,7 s            |
+| `efficiency-report` semanal (3 dias)      | 7,6 s             |
+| `improvement-suggestions` (3 dias)        | 7,3 s             |
+| `ask`                                     | 2,5 s             |
 
 Requisição para `POST /api/v1/llm/ask` (o `resultado` é o JSON completo
 devolvido pela otimização, abreviado aqui):
 
 ```json
 {
-  "resultado": { "status": "feasible", "executavel": true, "deposito": { "...": "..." }, "rotas": [ "..." ] },
+  "resultado": {
+    "status": "feasible",
+    "executavel": true,
+    "deposito": { "...": "..." },
+    "rotas": ["..."]
+  },
   "pergunta": "Qual veículo leva os medicamentos críticos para a Zona Norte e em que ordem eles são entregues?"
 }
 ```
@@ -284,25 +309,27 @@ Trecho real de `driver-instructions` (campo `conteudo` renderizado):
 ## VEIC-01 — Furgão Refrigerado 01
 
 ### Resumo do Veículo
-* **Número de paradas:** 3
-* **Carga total:** 105.0 kg
-* **Distância total:** 40.6 km (incluindo o retorno ao depósito)
+
+- **Número de paradas:** 3
+- **Carga total:** 105.0 kg
+- **Distância total:** 40.6 km (incluindo o retorno ao depósito)
 
 ### Sequência de Paradas
-1. **[CRÍTICA]** **Entrega ID:** ENT-01
-   * **Destino:** Hospital das Clínicas
-   * **Carga:** Insulina e hemoderivados (45.0 kg)
-   * **Distância do trecho:** 4.7 km
-2. **[CRÍTICA]** **Entrega ID:** ENT-08
-   * **Destino:** Hospital Regional Sul
-   * **Carga:** Anticoagulantes (20.0 kg)
-   * **Distância do trecho:** 14.4 km
-3. **Entrega ID:** ENT-06
-   * **Destino:** UBS Butantã
-   * **Carga:** Luvas e máscaras (40.0 kg)
-   * **Distância do trecho:** 11.5 km
 
-* **Retorno ao Depósito (DEP-01):** 9.99 km
+1. **[CRÍTICA]** **Entrega ID:** ENT-01
+   - **Destino:** Hospital das Clínicas
+   - **Carga:** Insulina e hemoderivados (45.0 kg)
+   - **Distância do trecho:** 4.7 km
+2. **[CRÍTICA]** **Entrega ID:** ENT-08
+   - **Destino:** Hospital Regional Sul
+   - **Carga:** Anticoagulantes (20.0 kg)
+   - **Distância do trecho:** 14.4 km
+3. **Entrega ID:** ENT-06
+   - **Destino:** UBS Butantã
+   - **Carga:** Luvas e máscaras (40.0 kg)
+   - **Distância do trecho:** 11.5 km
+
+- **Retorno ao Depósito (DEP-01):** 9.99 km
 ```
 
 No relatório semanal, o campo `metricas.consolidado` trouxe, por exemplo,
@@ -392,6 +419,7 @@ Para rodar o TSP direto sem escrever código, ajuste as constantes no topo de
 `main.py` e execute `uv run python main.py`.
 
 Atalhos de teclado na janela Pygame:
+
 - `ESPAÇO`: pausar / continuar evolução (modo `live`)
 - `+` / `-` (ou `↑` / `↓`): aumentar / diminuir velocidade (FPS no modo `live`)
 - `R`: reiniciar evolução (modo `live`)
@@ -468,3 +496,363 @@ uv lock
 - `notebooks/01_algoritmo_genetico.ipynb`: notebook de demonstração e
   experimentos comparativos.
 - `docs/`: documentos de referência e documentação do projeto.
+- `interface/RotaMed`: Inicialização da aplicação integrada (`app.py`).
+- `interface/Rotamed`: Dependências da aplicação (`requirements.txt`).
+- `interface/RotaMed/frontend`: pasta que contém os arquivos do desenvolvimento web (`index.html`, `LICENCAS.txt`, `package-lock.json`, `package.json`, `vite.config.js`)
+- `interface/RotaMed/frontend/public`: Recursos estáticos.
+- `interface/RotaMed/frontend/dist`: Interface compilada.
+- `interface/RotaMed/frontend/src`: (`main.jsx`, `Mapa.jsx`, `Paineis.jsx`, `style.css`, `utils.js`, `base.js`, `exemplo.json`, `resultado.json`, `labels.json`, `vias.json`).
+
+## Como executar o projeto
+
+Execute os comandos a partir da raiz do repositório completo.
+
+### Opção 1 — Docker Compose (recomendado)
+
+#### Pré-requisitos
+
+- Git.
+- Docker.
+- Docker Compose.
+- Conexão com a internet para a primeira construção da imagem.
+
+#### 1. Clonar o repositório
+
+```bash
+git clone https://github.com/vinicius-marques1/postech-tech-challenge-fase2.git
+cd postech-tech-challenge-fase2
+```
+
+#### 2. Executar a aplicação
+
+Com o Docker em execução, utilize o comando:
+
+```bash
+docker compose up --build
+```
+
+A primeira execução poderá levar alguns minutos devido à instalação
+das dependências.
+
+O Docker Compose utiliza a imagem Python 3.12 e a interface React
+previamente compilada, disponível em `interface/RotaMed/frontend/dist/`.
+
+Não é necessário instalar Python ou Node.js na máquina para utilizar
+essa modalidade de execução.
+
+#### 3. Acessar a aplicação
+
+| Serviço              | Endereço                     |
+| -------------------- | ---------------------------- |
+| Interface RotaMed    | http://127.0.0.1:3000        |
+| Documentação Swagger | http://127.0.0.1:3000/docs   |
+| Status da API        | http://127.0.0.1:3000/health |
+
+#### 4. Encerrar a aplicação
+
+```bash
+docker compose down
+```
+
+#### Comandos úteis
+
+| Comando                     | Finalidade                           |
+| --------------------------- | ------------------------------------ |
+| `docker compose up --build` | Construir e iniciar a aplicação      |
+| `docker compose up -d`      | Iniciar em segundo plano             |
+| `docker compose ps`         | Consultar o estado do contêiner      |
+| `docker compose logs -f`    | Acompanhar os registros da aplicação |
+| `docker compose down`       | Encerrar e remover o contêiner       |
+
+### Opção 2 — Execução local com Python
+
+#### Pré-requisitos
+
+- Python 3.12.
+- pip.
+- Conexão com a internet para instalação das dependências.
+
+#### 1. Instalar as dependências
+
+```bash
+python -m pip install -r interface/RotaMed/requirements.txt
+```
+
+#### 2. Iniciar a aplicação
+
+```bash
+python interface/RotaMed/app.py
+```
+
+Acesse http://127.0.0.1:3000.
+
+Para encerrar o servidor, pressione `Ctrl + C`.
+
+> A execução pelo Docker e a execução local utilizam a mesma porta.
+> Escolha apenas uma modalidade por vez.
+
+## Interface web — RotaMed
+
+A interface foi desenvolvida em ReactJS e consome os endpoints do
+FastAPI para apresentar os resultados da otimização.
+
+### Painel principal
+
+O painel apresenta uma visão consolidada do planejamento das entregas,
+permitindo acompanhar as rotas e as restrições operacionais.
+
+Entre as informações disponíveis estão:
+
+- Distância total percorrida.
+- Quantidade de entregas.
+- Veículos utilizados.
+- Capacidade de carga.
+- Autonomia dos veículos.
+- Prioridades das entregas.
+- Violações das restrições.
+- Tempo de execução do algoritmo.
+- Quantidade de gerações executadas.
+
+### Cenário de demonstração
+
+A aplicação apresenta inicialmente um cenário previamente calculado.
+
+| Parâmetro           | Valor                 |
+| ------------------- | --------------------- |
+| Depósito            | Hospital das Clínicas |
+| Localidade          | São Paulo - SP        |
+| Destinos            | 9                     |
+| Veículos            | 3                     |
+| População inicial   | 36 indivíduos         |
+| Gerações            | 48                    |
+| Semente aleatória   | 7                     |
+| Retorno ao depósito | Sim                   |
+
+Os dados de carga e capacidade utilizados na demonstração são ilustrativos.
+O cenário inicial da interface é independente dos demais cenários de
+teste disponíveis no repositório.
+
+### Como utilizar a interface
+
+#### 1. Otimizar rotas
+
+Clique em **Otimizar rotas** para executar o algoritmo genético.
+
+A aplicação envia os dados do planejamento ao backend e atualiza o
+mapa, os indicadores e a distribuição das entregas conforme o resultado
+obtido.
+
+#### 2. Consultar veículos
+
+Selecione um veículo para visualizar sua rota e suas respectivas entregas.
+
+A seleção permite acompanhar a distância percorrida, a utilização da
+capacidade de carga e o consumo da autonomia disponível.
+
+#### 3. Consultar entregas
+
+Selecione uma entrega para localizar sua posição no mapa.
+
+Os marcadores numerados representam a ordem de atendimento dentro de
+cada rota. As entregas críticas possuem identificação visual destacada.
+
+#### 4. Editar o planejamento
+
+Clique em **Editar plano** para modificar os dados do cenário.
+
+É possível ajustar informações como:
+
+- Coordenadas geográficas.
+- Cargas das entregas.
+- Prioridades.
+- Veículos disponíveis.
+- Capacidade de carga.
+- Autonomia.
+
+Após realizar as alterações, clique em **Salvar e otimizar**.
+
+Para demonstrar o tratamento de restrições, reduza a capacidade de carga
+de todos os veículos para 10 kg e execute uma nova otimização.
+
+As alterações permanecem na sessão atual da interface. Recarregar a
+página restaura o cenário inicial.
+
+### RotaMed AI
+
+O RotaMed AI reúne as funcionalidades de interpretação dos resultados
+produzidos pelo algoritmo genético.
+
+| Funcionalidade | Descrição                                        |
+| -------------- | ------------------------------------------------ |
+| Chat           | Perguntas e respostas sobre o planejamento atual |
+| Instruções     | Orientações de entrega por veículo               |
+| Relatório      | Resumo dos resultados e indicadores operacionais |
+| Sugestões      | Análise de oportunidades de melhoria             |
+
+#### Histórico e perguntas sugeridas
+
+O painel mantém as respostas durante a sessão atual da aplicação.
+
+- Fechar e reabrir o painel preserva o histórico.
+- Alternar entre as abas preserva os resultados anteriores.
+- Perguntas sugeridas já respondidas são ocultadas durante a abertura atual.
+- Ao reabrir o painel, as perguntas sugeridas ficam disponíveis novamente.
+- Uma nova otimização concluída limpa o histórico do planejamento anterior.
+- Recarregar a página restaura o estado inicial.
+
+Essa persistência é mantida em memória pelo React.
+
+As funcionalidades de inteligência artificial dependem da disponibilidade
+do serviço externo. A otimização das rotas e a visualização do mapa
+permanecem disponíveis independentemente desse serviço.
+
+### Mapa e cálculo de distâncias
+
+A visualização das rotas utiliza Leaflet e coordenadas geográficas reais.
+
+Os traçados viários do cenário de demonstração foram obtidos com o
+[OSRM](https://project-osrm.org/).
+
+Para outras sequências de entregas ou coordenadas, a interface utiliza
+linhas tracejadas para representar a ligação direta entre as paradas.
+
+As distâncias apresentadas são calculadas pelo backend utilizando a
+fórmula de Haversine, com fator de ajuste viário de 1,25 no cenário
+da interface.
+
+O mapa possui finalidade demonstrativa. Para utilização em operações
+reais, os trajetos devem ser confirmados em um sistema de navegação.
+
+### Créditos e licenças cartográficas
+
+O recorte inicial de São Paulo está incluído na aplicação.
+
+Ampliações maiores ou regiões externas ao recorte poderão consultar
+os serviços online do OpenStreetMap.
+
+- Dados © [Colaboradores do OpenStreetMap](https://www.openstreetmap.org/copyright).
+- Licença Open Database License (ODbL).
+- Cartografia local gerada a partir de [OpenFreeMap](https://openfreemap.org/).
+- Dados derivados de [OpenMapTiles](https://openmaptiles.org/).
+
+Os rótulos e as geometrias derivados desses dados estão disponíveis
+sob a licença ODbL nos arquivos:
+
+- `interface/RotaMed/frontend/src/labels.json`
+- `interface/RotaMed/frontend/src/vias.json`
+
+Informações adicionais estão disponíveis em
+`interface/RotaMed/frontend/LICENCAS.txt`.
+
+## Desenvolvimento do frontend
+
+Esta etapa é necessária apenas para quem deseja modificar a interface.
+
+### Pré-requisitos
+
+- Node.js 22.12 ou superior.
+- npm.
+- Backend em execução na porta 3000.
+
+### Instalar as dependências
+
+Em um segundo terminal, partindo da raiz do repositório, execute:
+
+```bash
+cd interface/RotaMed/frontend
+npm ci
+```
+
+### Iniciar o ambiente de desenvolvimento
+
+```bash
+npm run dev
+```
+
+O Vite disponibiliza o ambiente de desenvolvimento em:
+
+http://localhost:5173
+
+As requisições para `/api` e `/health` são encaminhadas pelo proxy
+do Vite ao servidor FastAPI na porta 3000.
+
+### Gerar a versão compilada
+
+Após realizar alterações no código React, execute:
+
+```bash
+npm run build
+```
+
+O comando atualiza os arquivos da pasta:
+
+```text
+interface/RotaMed/frontend/dist/
+```
+
+Essa pasta contém a interface utilizada tanto pela execução local com
+Python quanto pela imagem Docker.
+
+Ao alterar o frontend, versione o código-fonte e a versão compilada
+correspondente.
+
+Caso utilize Docker, reconstrua a imagem após atualizar a pasta `dist/`.
+
+## Segurança e privacidade
+
+- O arquivo `.env` contém configurações privadas e não deve ser versionado.
+- O arquivo `.env.example` documenta as variáveis do projeto sem armazenar
+  credenciais reais.
+- Credenciais não devem ser incluídas no código React ou em variáveis
+  públicas do Vite.
+- O arquivo `.dockerignore` exclui configurações privadas do contexto
+  de construção da imagem.
+- O servidor é destinado ao uso local e não possui autenticação.
+- A publicação da porta do Docker está restrita ao endereço `127.0.0.1`.
+- A demonstração deve utilizar dados fictícios, sem informações pessoais
+  de pacientes.
+
+Os recursos de inteligência artificial envolvem o processamento de
+informações do planejamento por um provedor externo.
+
+## Tecnologias utilizadas
+
+| Tecnologia              | Finalidade                                 |
+| ----------------------- | ------------------------------------------ |
+| Python 3.12             | Backend e algoritmo de otimização          |
+| FastAPI                 | Disponibilização dos endpoints REST        |
+| Pydantic                | Validação dos dados                        |
+| ReactJS                 | Desenvolvimento da interface web           |
+| Vite                    | Desenvolvimento e compilação do frontend   |
+| Leaflet                 | Visualização das rotas                     |
+| OpenStreetMap           | Dados cartográficos                        |
+| Gemini                  | Interpretação dos resultados da otimização |
+| Docker e Docker Compose | Padronização do ambiente de execução       |
+| Pygame                  | Visualização complementar do algoritmo     |
+| uv                      | Gerenciamento das dependências Python      |
+
+## Solução de problemas
+
+| Problema | Orientação |
+| --- | --- |
+| Porta 3000 ocupada | Encerre a instância anterior da aplicação. |
+| Interface apresenta uma versão antiga | Atualize a compilação do frontend e reconstrua a imagem Docker, quando aplicável. |
+| Erro ao localizar `requirements.txt` | Verifique se o terminal está na raiz do repositório e utilize o caminho indicado na documentação. |
+| Erro `ModuleNotFoundError` | Confira a instalação das dependências e a estrutura completa do repositório. |
+| Mapa sem determinados detalhes | Verifique a conexão com a internet e a disponibilidade dos serviços cartográficos. |
+| HTTP 422 | Verifique os dados e as restrições informadas na requisição. |
+| HTTP 429 | O serviço atingiu um limite de utilização. |
+| HTTP 503 | O serviço solicitado encontra-se indisponível. |
+
+## Limitações da solução
+
+- As distâncias geográficas são estimativas e podem divergir das
+  distâncias reais percorridas.
+- Os trajetos apresentados possuem finalidade demonstrativa.
+- O algoritmo genético é uma abordagem heurística e não garante a
+  obtenção do ótimo global.
+- Os dados da interface permanecem em memória durante a sessão.
+- Os recursos de inteligência artificial dependem da disponibilidade
+  do provedor externo.
+- A aplicação é destinada à demonstração acadêmica e não possui
+  mecanismos de autenticação para utilização em produção.
