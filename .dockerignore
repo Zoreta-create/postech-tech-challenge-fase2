@@ -1,0 +1,28 @@
+# Git
+.git/
+.gitignore
+
+# Variáveis de ambiente
+**/.env
+**/.env.*
+
+# Python
+**/.venv/
+**/__pycache__/
+**/*.pyc
+**/.pytest_cache/
+**/.ruff_cache/
+
+# Node.js
+**/node_modules/
+
+# Editor
+**/.vscode/
+**/.idea/
+
+# Arquivos desnecessários
+*.zip
+*.tgz
+notebooks/
+docs/
+tests/
