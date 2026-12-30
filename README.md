@@ -4,13 +4,16 @@ Projeto 2 da Fase 2 (Tech Challenge — Pós Tech IA para Devs): otimização de
 rotas para distribuição de medicamentos e insumos. O documento de referência
 está em `docs/`.
 
-## Estado atual: TSP, VRP médico e API de otimização
+## Estado atual: TSP, VRP médico e API de otimização e interface web
 
 O núcleo atual em `src/route_optimizer/` resolve o problema TSP, tomando como
 base o repositório fornecido pela FIAP (`FIAP/genetic_algorithm_tsp`). O projeto
 também inclui o VRP médico, sua API FastAPI e a camada de LLM (Gemini) que gera
-instruções, relatórios, sugestões e respostas a partir do resultado do AG. A
-interface web permanece para a etapa seguinte.
+instruções, relatórios, sugestões e respostas a partir do resultado do AG. 
+A interface web RotaMed foi desenvolvida em ReactJS e Leaflet,
+integrada ao FastAPI, permitindo a visualização interativa das rotas,
+a edição dos cenários de entrega e a interpretação dos resultados
+por meio do RotaMed AI.
 
 - **Representação genética (`models.py`)**: rotas como permutações válidas de
   coordenadas `(x, y)` ou de objetos `DeliveryPoint`, com suporte a ponto de
@@ -497,7 +500,7 @@ uv lock
   experimentos comparativos.
 - `docs/`: documentos de referência e documentação do projeto.
 - `interface/RotaMed`: Inicialização da aplicação integrada (`app.py`).
-- `interface/Rotamed`: Dependências da aplicação (`requirements.txt`).
+- `interface/RotaMed`: Dependências Python da aplicação integrada. (`requirements.txt`).
 - `interface/RotaMed/frontend`: pasta que contém os arquivos do desenvolvimento web (`index.html`, `LICENCAS.txt`, `package-lock.json`, `package.json`, `vite.config.js`)
 - `interface/RotaMed/frontend/public`: Recursos estáticos.
 - `interface/RotaMed/frontend/dist`: Interface compilada.
