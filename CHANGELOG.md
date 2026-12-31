@@ -6,6 +6,171 @@ agrupadas por versão; enquanto não houver uma versão publicada, ficam na seç
 
 ## Não lançado
 
+### 2026-12-30
+
+#### Adicionado
+
+- Suporte à execução integrada da aplicação RotaMed por meio do Docker
+  e Docker Compose.
+- Criação do `Dockerfile` na raiz do projeto, utilizando a imagem
+  `python:3.12-slim`.
+- Criação do `compose.yaml` para inicialização da aplicação por meio
+  de um único comando (`docker compose up --build`).
+- Criação do `.dockerignore` para excluir arquivos desnecessários,
+  dependências locais, caches e configurações privadas do contexto
+  de construção da imagem.
+- Execução do contêiner com usuário sem privilégios administrativos.
+- Disponibilização da interface React previamente compilada no
+  contêiner, dispensando a instalação do Node.js pelo usuário final.
+- Controle das perguntas sugeridas no chat do RotaMed AI, permitindo
+  identificar quais perguntas já foram respondidas durante a abertura
+  atual do painel.
+
+#### Alterado
+
+- Restrição do servidor local ao endereço `127.0.0.1`, reduzindo a
+  exposição da aplicação em interfaces externas de rede.
+- Configuração da publicação da porta 3000 do Docker exclusivamente
+  no endereço local `127.0.0.1`.
+- Reorganização da exibição das perguntas sugeridas no chat, mantendo
+  as opções disponíveis abaixo das respostas anteriores.
+- Ocultação das perguntas sugeridas já respondidas durante a abertura
+  atual do painel.
+- Restauração das perguntas sugeridas ao fechar e reabrir o painel,
+  preservando o histórico da conversa.
+- Atualização dos arquivos compilados do frontend em `frontend/dist/`.
+- Padronização da nomenclatura do `Dockerfile` conforme as convenções
+  do Docker.
+- Preservação da identidade visual e da formatação Markdown das
+  respostas do assistente durante as alterações de comportamento
+  do chat.
+
+#### Corrigido
+
+- Remoção da requisição HTTP `HEAD` ao arquivo inexistente
+  `RotaMed.zip`, eliminando o erro HTTP 404 correspondente.
+- Remoção do botão de download do projeto em ZIP e dos estados,
+  importações e verificações associados.
+- Correção do comportamento que ocultava todas as perguntas sugeridas
+  após a primeira resposta do chat.
+- Ajuste da exibição das perguntas sugeridas para permitir sua
+  utilização em qualquer ordem, sem necessidade de recarregar a página.
+- Correção de referências inconsistentes aos caminhos dos arquivos
+  e diretórios do projeto na documentação.
+- Atualização das instruções de execução para considerar a estrutura
+  completa do repositório.
+
+#### Documentação atualizada
+
+- Consolidação da documentação do frontend e do backend em um único
+  `README.md` na raiz do repositório.
+- Remoção do README redundante da pasta `interface/RotaMed/`.
+- Inclusão das instruções de instalação e execução pelo Docker Compose.
+- Atualização das instruções de execução local utilizando Python.
+- Documentação das funcionalidades da interface RotaMed.
+- Documentação do fluxo de otimização, edição do planejamento,
+  consulta de veículos e visualização das entregas.
+- Documentação das funcionalidades do RotaMed AI e do comportamento
+  do histórico durante a sessão.
+- Inclusão das instruções de desenvolvimento e compilação do frontend
+  utilizando React, Node.js, npm e Vite.
+- Atualização da estrutura de diretórios do projeto.
+- Inclusão das tecnologias utilizadas e suas respectivas finalidades.
+- Documentação dos procedimentos de segurança e proteção das
+  configurações privadas.
+- Inclusão de orientações para solução de problemas comuns.
+- Documentação das limitações da aplicação e das estimativas de
+  distâncias geográficas.
+- Inclusão dos créditos e das licenças referentes aos recursos
+  cartográficos utilizados pela interface.
+
+### 2026-12-29
+
+#### Corrigido
+
+- Correção da perda do histórico do RotaMed AI ao fechar e reabrir
+  o painel do assistente.
+- Preservação das perguntas e respostas do chat durante a sessão
+  atual da aplicação.
+- Preservação das instruções dos motoristas, relatórios e sugestões
+  ao alternar entre as abas do assistente.
+- Manutenção dos resultados anteriores enquanto o planejamento
+  permanecer inalterado.
+- Limpeza do histórico após uma nova otimização concluída ou
+  recarregamento da página, evitando a exibição de informações
+  relacionadas a planejamentos anteriores.
+
+### 2026-12-24
+
+#### Adicionado
+
+- Desenvolvimento da interface web RotaMed utilizando ReactJS e Vite.
+- Integração do frontend com os endpoints REST disponibilizados pelo
+  backend FastAPI.
+- Criação do arquivo `interface/RotaMed/app.py` para inicialização
+  integrada do backend e disponibilização da interface React compilada.
+- Criação do `requirements.txt` com as dependências necessárias para
+  execução da aplicação integrada.
+- Implementação de painel principal para acompanhamento dos resultados
+  da otimização de rotas médicas.
+- Integração da interface com o algoritmo genético para execução de
+  novas otimizações.
+- Disponibilização de um cenário inicial de demonstração com o
+  Hospital das Clínicas como depósito, nove destinos e três veículos.
+- Implementação de mapa interativo utilizando Leaflet e dados
+  cartográficos do OpenStreetMap.
+- Visualização das rotas utilizando coordenadas geográficas reais.
+- Identificação visual das rotas por veículo.
+- Implementação de marcadores numerados conforme a sequência das
+  entregas de cada veículo.
+- Destaque visual para entregas com prioridade crítica.
+- Exibição de informações detalhadas das entregas por meio de
+  marcadores interativos no mapa.
+- Visualização das rotas de retorno ao depósito.
+- Inclusão de traçados viários obtidos por meio do OSRM para o
+  cenário de demonstração.
+- Representação das rotas alternativas por linhas tracejadas entre
+  as coordenadas das paradas.
+- Inclusão de recursos cartográficos locais para visualização inicial
+  da região de São Paulo.
+- Implementação de filtros por veículo, sincronizando a visualização
+  do mapa e da tabela de entregas.
+- Implementação de busca de entregas por destino, descrição da carga,
+  identificador, veículo e prioridade.
+- Suporte à pesquisa de entregas ignorando diferenças entre letras
+  maiúsculas, minúsculas e acentuação.
+- Exibição das informações de capacidade máxima, carga utilizada,
+  autonomia e distância percorrida por veículo.
+- Implementação de indicadores visuais de utilização da capacidade
+  de carga e autonomia.
+- Exibição de alertas referentes às violações das restrições
+  operacionais do planejamento.
+- Exibição da distância total, quantidade de entregas, veículos
+  utilizados, gerações executadas e tempo de processamento do
+  algoritmo genético.
+- Implementação da funcionalidade de edição do planejamento,
+  permitindo alterar veículos, entregas, cargas, prioridades,
+  coordenadas e parâmetros de otimização.
+- Implementação da funcionalidade de salvar e executar uma nova
+  otimização após a edição do planejamento.
+- Integração da interface com o serviço de LLM existente no backend.
+- Implementação do painel RotaMed AI com as funcionalidades de
+  chat, instruções para motoristas, relatórios e sugestões de melhoria.
+- Inclusão de perguntas sugeridas para facilitar a interpretação dos
+  resultados da otimização.
+- Renderização das respostas do assistente utilizando Markdown,
+  preservando títulos, listas, tabelas e destaques textuais.
+- Implementação de indicadores de carregamento e mensagens de erro
+  durante o processamento das requisições.
+- Verificação periódica da disponibilidade do backend pelo endpoint
+  `/health`.
+- Configuração do proxy de desenvolvimento do Vite para encaminhamento
+  das requisições `/api` e `/health` ao FastAPI.
+- Disponibilização da versão compilada da interface na pasta
+  `interface/RotaMed/frontend/dist/`.
+- Inclusão dos arquivos de licenciamento e atribuição dos recursos
+  cartográficos utilizados.
+
 ### 2026-12-09
 
 #### Corrigido
